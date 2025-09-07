@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<cargoTypes>
+    <cargoType>
+        <id>1</id>
+        <name>Electronics</name>
+        <description>Consumer electronics and devices</description>
+        <hazardous>false</hazardous>
+    </cargoType>
+    <cargoType>
+        <id>2</id>
+        <name>Food Products</name>
+        <description>Perishable and non-perishable food items</description>
+        <hazardous>false</hazardous>
+    </cargoType>
+    <cargoType>
+        <id>3</id>
+        <name>Chemicals</name>
+        <description>Industrial and agricultural chemicals</description>
+        <hazardous>true</hazardous>
+    </cargoType>
+    <cargoType>
+        <id>4</id>
+        <name>Automotive</name>
+        <description>Vehicle parts and accessories</description>
+        <hazardous>false</hazardous>
+    </cargoType>
+    <cargoType>
+        <id>5</id>
+        <name>Construction Materials</name>
+        <description>Building supplies and raw materials</description>
+        <hazardous>false</hazardous>
+    </cargoType>
+</cargoTypes>

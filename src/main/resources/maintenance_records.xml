@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<maintenanceRecords>
+    <maintenance>
+        <id>1</id>
+        <trainId>1</trainId>
+        <date>2023-09-15</date>
+        <type>Routine Inspection</type>
+        <cost>1200.50</cost>
+        <description>Regular maintenance and safety check</description>
+    </maintenance>
+    <maintenance>
+        <id>2</id>
+        <trainId>2</trainId>
+        <date>2023-09-18</date>
+        <type>Engine Service</type>
+        <cost>3500.75</cost>
+        <description>Engine overhaul and parts replacement</description>
+    </maintenance>
+    <maintenance>
+        <id>3</id>
+        <trainId>3</trainId>
+        <date>2023-09-20</date>
+        <type>Brake System</type>
+        <cost>2800.25</cost>
+        <description>Brake system maintenance and calibration</description>
+    </maintenance>
+    <maintenance>
+        <id>4</id>
+        <trainId>4</trainId>
+        <date>2023-09-22</date>
+        <type>Interior Refurbishment</type>
+        <cost>4200.00</cost>
+        <description>Seat replacement and interior cleaning</description>
+    </maintenance>
+    <maintenance>
+        <id>5</id>
+        <trainId>5</trainId>
+        <date>2023-09-25</date>
+        <type>Electrical Systems</type>
+        <cost>3100.50</cost>
+        <description>Wiring check and electrical system update</description>
+    </maintenance>
+</maintenanceRecords>
