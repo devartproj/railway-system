@@ -41,3 +41,7 @@ build/
 
 # Игнорировать старые проекты
 bubble_sort_hw/
+
+README.md
+README_HOW_TO_SWITCH.md
+database.properties

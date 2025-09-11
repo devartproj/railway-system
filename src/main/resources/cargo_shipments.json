@@ -1,0 +1,122 @@
+[
+  {
+    "shipmentId": 1,
+    "trackingNumber": "CS10025789",
+    "shipmentDate": "2023-08-15",
+    "weight": 2500.75,
+    "cargoType": {
+      "id": 3,
+      "name": "Chemicals",
+      "description": "Industrial and agricultural chemicals",
+      "hazardous": true
+    },
+    "originStation": {
+      "stationId": 1,
+      "stationName": "Central Station",
+      "city": "New York",
+      "capacity": 5000
+    },
+    "destinationStation": {
+      "stationId": 3,
+      "stationName": "West End Terminal",
+      "city": "Chicago",
+      "capacity": 4500
+    },
+    "items": [
+      {
+        "itemId": 101,
+        "description": "Fertilizer Batch A",
+        "weight": 1200.50,
+        "value": 8500.00
+      },
+      {
+        "itemId": 102,
+        "description": "Industrial Cleaning Agents",
+        "weight": 1300.25,
+        "value": 6200.00
+      }
+    ]
+  },
+  {
+    "shipmentId": 2,
+    "trackingNumber": "CS10025790",
+    "shipmentDate": "2023-08-18",
+    "weight": 1800.25,
+    "cargoType": {
+      "id": 1,
+      "name": "Electronics",
+      "description": "Consumer electronics and devices",
+      "hazardous": false
+    },
+    "originStation": {
+      "stationId": 2,
+      "stationName": "Pacific Terminal",
+      "city": "Los Angeles",
+      "capacity": 3500
+    },
+    "destinationStation": {
+      "stationId": 4,
+      "stationName": "Harbor Station",
+      "city": "Miami",
+      "capacity": 2800
+    },
+    "items": [
+      {
+        "itemId": 201,
+        "description": "Smartphones Batch X",
+        "weight": 500.25,
+        "value": 125000.00
+      },
+      {
+        "itemId": 202,
+        "description": "Laptop Computers",
+        "weight": 850.50,
+        "value": 98000.00
+      },
+      {
+        "itemId": 203,
+        "description": "Smart Watches",
+        "weight": 450.00,
+        "value": 45000.00
+      }
+    ]
+  },
+  {
+    "shipmentId": 3,
+    "trackingNumber": "CS10025791",
+    "shipmentDate": "2023-08-20",
+    "weight": 3200.50,
+    "cargoType": {
+      "id": 5,
+      "name": "Construction Materials",
+      "description": "Building supplies and raw materials",
+      "hazardous": false
+    },
+    "originStation": {
+      "stationId": 1,
+      "stationName": "Central Station",
+      "city": "New York",
+      "capacity": 5000
+    },
+    "destinationStation": {
+      "stationId": 2,
+      "stationName": "Pacific Terminal",
+      "city": "Los Angeles",
+      "capacity": 3500
+    },
+    "items": [
+      {
+        "itemId": 301,
+        "description": "Steel Beams",
+        "weight": 2500.00,
+        "value": 15000.00
+      },
+      {
+        "itemId": 302,
+        "description": "Concrete Additives",
+        "weight": 700.50,
+        "value": 3500.00
+      }
+    ]
+  }
+]

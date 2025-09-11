@@ -23,7 +23,7 @@ public class EmployeeDao {
                         resultSet.getString("first_name"),
                         resultSet.getString("last_name"),
                         resultSet.getString("position"),
-                        resultSet.getDate("hire_date"),
+                        resultSet.getDate("hire_date").toLocalDate(),
                         resultSet.getDouble("salary"),
                         resultSet.getInt("station_id")
                 );
@@ -49,7 +49,7 @@ public class EmployeeDao {
                             resultSet.getString("first_name"),
                             resultSet.getString("last_name"),
                             resultSet.getString("position"),
-                            resultSet.getDate("hire_date"),
+                            resultSet.getDate("hire_date").toLocalDate(),
                             resultSet.getDouble("salary"),
                             resultSet.getInt("station_id")
                     );

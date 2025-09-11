@@ -3,9 +3,10 @@ package com.solvd.service;
 import com.solvd.dao.RouteDao;
 import com.solvd.model.Route;
 
+import java.util.ArrayList;
 import java.util.List;
 
-public class RouteService {
+public class RouteService implements IRouteService {
     private final RouteDao routeDao;
 
     public RouteService() {
@@ -18,6 +19,21 @@ public class RouteService {
 
     public Route getRouteById(int routeId) {
         return routeDao.getRouteById(routeId);
+    }
+
+    @Override
+    public List<Route> getLongDistanceRoutes(int minDistance) {
+        List<Route> allRoutes = getAllRoutes();
+        List<Route> longDistanceRoutes = new ArrayList<>();
+
+        for (Route route : allRoutes) {
+            // Using the correct getter method for distance property
+            if (route.getTotalDistanceKm() > minDistance) {
+                longDistanceRoutes.add(route);
+            }
+        }
+
+        return longDistanceRoutes;
     }
 
     public boolean addRoute(String routeName, int startStationId, int endStationId, double totalDistanceKm) {

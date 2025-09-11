@@ -3,14 +3,17 @@ package com.solvd.service;
 import com.solvd.model.CargoType;
 import com.solvd.model.MaintenanceRecord;
 import com.solvd.util.xml.CargoTypeDOMParser;
+import com.solvd.util.xml.CargoTypeJAXBParser;
 
 import java.util.List;
 
 public class XMLDataService {
     private final CargoTypeDOMParser cargoTypeDOMParser;
+    private final CargoTypeJAXBParser cargoTypeJAXBParser;
 
     public XMLDataService() {
         this.cargoTypeDOMParser = new CargoTypeDOMParser();
+        this.cargoTypeJAXBParser = new CargoTypeJAXBParser();
     }
 
     // Cargo Type operations
@@ -18,9 +21,17 @@ public class XMLDataService {
         return cargoTypeDOMParser.parse(filePath);
     }
 
-
     public void saveCargoTypesDOM(List<CargoType> cargoTypes, String filePath) {
         cargoTypeDOMParser.export(cargoTypes, filePath);
+    }
+
+    // JAXB operations
+    public List<CargoType> loadCargoTypesJAXB(String filePath) {
+        return cargoTypeJAXBParser.parse(filePath);
+    }
+
+    public void saveCargoTypesJAXB(List<CargoType> cargoTypes, String filePath) {
+        cargoTypeJAXBParser.export(cargoTypes, filePath);
     }
 
     // Business logic methods

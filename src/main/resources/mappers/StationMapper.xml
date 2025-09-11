@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.solvd.mybatisimpl.dao.IStationDao">
+    <resultMap id="stationResultMap" type="Station">
+        <id property="stationId" column="station_id"/>
+        <result property="stationName" column="station_name"/>
+        <result property="city" column="city"/>
+        <result property="capacity" column="capacity"/>
+        <result property="openingDate" column="opening_date"/>
+    </resultMap>
+
+    <select id="getAllStations" resultMap="stationResultMap">
+        SELECT * FROM stations
+    </select>
+
+    <select id="getStationById" parameterType="int" resultMap="stationResultMap">
+        SELECT * FROM stations WHERE station_id = #{stationId}
+    </select>
+
+    <insert id="addStation" parameterType="Station" useGeneratedKeys="true" keyProperty="stationId">
+        INSERT INTO stations (station_name, city, capacity, opening_date)
+        VALUES (#{stationName}, #{city}, #{capacity}, #{openingDate})
+    </insert>
+
+    <update id="updateStation" parameterType="Station">
+        UPDATE stations
+        SET station_name = #{stationName},
+            city = #{city},
+            capacity = #{capacity},
+            opening_date = #{openingDate}
+        WHERE station_id = #{stationId}
+    </update>
+
+    <delete id="deleteStation" parameterType="int">
+        DELETE FROM stations WHERE station_id = #{stationId}
+    </delete>
+</mapper>

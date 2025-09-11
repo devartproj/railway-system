@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.solvd.mybatisimpl.dao.ITrainDao">
+    <resultMap id="trainResultMap" type="Train">
+        <id property="trainId" column="train_id"/>
+        <result property="trainNumber" column="train_number"/>
+        <result property="trainName" column="train_name"/>
+        <result property="capacity" column="capacity"/>
+        <result property="trainType" column="train_type"/>
+        <result property="manufacturer" column="manufacturer"/>
+    </resultMap>
+
+    <select id="getAllTrains" resultMap="trainResultMap">
+        SELECT * FROM trains
+    </select>
+
+    <select id="getTrainById" parameterType="int" resultMap="trainResultMap">
+        SELECT * FROM trains WHERE train_id = #{trainId}
+    </select>
+
+    <insert id="addTrain" parameterType="Train" useGeneratedKeys="true" keyProperty="trainId">
+        INSERT INTO trains (train_number, train_name, capacity, train_type, manufacturer)
+        VALUES (#{trainNumber}, #{trainName}, #{capacity}, #{trainType}, #{manufacturer})
+    </insert>
+
+    <update id="updateTrain" parameterType="Train">
+        UPDATE trains
+        SET train_number = #{trainNumber},
+            train_name = #{trainName},
+            capacity = #{capacity},
+            train_type = #{trainType},
+            manufacturer = #{manufacturer}
+        WHERE train_id = #{trainId}
+    </update>
+
+    <delete id="deleteTrain" parameterType="int">
+        DELETE FROM trains WHERE train_id = #{trainId}
+    </delete>
+</mapper>

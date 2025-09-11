@@ -5,7 +5,7 @@ import com.solvd.model.Train;
 
 import java.util.List;
 
-public class TrainService {
+public class TrainService implements ITrainService {
     private final TrainDao trainDao;
 
     public TrainService() {

@@ -5,7 +5,7 @@ import com.solvd.model.Station;
 
 import java.util.List;
 
-public class StationService {
+public class StationService implements IStationService {
     private final StationDao stationDao;
 
     public StationService() {

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.solvd.mybatisimpl.dao.ITicketDao">
+    <!-- Result Maps -->
+    <resultMap id="ticketResultMap" type="Ticket">
+        <id property="ticketId" column="ticket_id"/>
+        <result property="seatNumber" column="seat_number"/>
+        <result property="price" column="price"/>
+        <result property="purchaseDate" column="purchase_date"/>
+        <association property="passenger" resultMap="com.solvd.mybatisimpl.dao.IPassengerDao.passengerResultMap"/>
+        <association property="schedule" resultMap="com.solvd.mybatisimpl.dao.IScheduleDao.scheduleResultMap"/>
+    </resultMap>
+
+    <!-- This is a placeholder mapper - implement actual queries as needed -->
+    <select id="getAllTickets" resultMap="ticketResultMap">
+        SELECT * FROM tickets
+    </select>
+</mapper>

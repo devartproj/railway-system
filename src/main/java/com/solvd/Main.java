@@ -1,5 +1,6 @@
 package com.solvd;
 
+// Import all service classes
 import com.solvd.service.*;
 
 import java.sql.Date;
@@ -17,6 +18,7 @@ public class Main {
             BookingService bookingService = new BookingService();
             ReportService reportService = new ReportService();
             XMLDataService xmlDataService = new XMLDataService();
+            CargoTypeJAXBService cargoTypeJAXBService = new CargoTypeJAXBService();
 
             // Demonstrate station operations
             System.out.println("\n1. Station Operations:");
@@ -25,21 +27,33 @@ public class Main {
             // Demonstrate XML operations
             System.out.println("\n2. XML Data Operations:");
 
-            // Load and display cargo types using parsers
+            // Load and display cargo types using DOM parser
             System.out.println("\n2.1. Cargo Types (DOM Parser):");
             xmlDataService.loadCargoTypesDOM("src/main/resources/cargo_types.xml")
                     .forEach(System.out::println);
 
+            // Load and display cargo types using JAXB
+            System.out.println("\n2.2. Cargo Types (JAXB Parser with Schema Validation):");
+            xmlDataService.loadCargoTypesJAXB("src/main/resources/cargo_types.xml")
+                    .forEach(System.out::println);
+
             // Generate reports from XML data
-            System.out.println("\n2.2. Cargo Type Report:");
+            System.out.println("\n2.3. Cargo Type Report (DOM):");
             xmlDataService.printCargoTypeReport("src/main/resources/cargo_types.xml");
+
+            System.out.println("\n2.4. Cargo Type Report (JAXB with Schema Validation):");
+            cargoTypeJAXBService.printCargoTypeReport("src/main/resources/cargo_types.xml");
 
 //            System.out.println("\n2.3. Maintenance Report:");
 //            xmlDataService.printMaintenanceReport("src/main/resources/maintenance_records.xml");
 
             // Demonstrate business logic with XML data
-            System.out.println("\n2.4. Hazardous Cargo Types:");
+            System.out.println("\n2.5. Hazardous Cargo Types (DOM):");
             xmlDataService.getHazardousCargoTypes("src/main/resources/cargo_types.xml")
+                    .forEach(System.out::println);
+
+            System.out.println("\n2.6. Hazardous Cargo Types (JAXB with Schema Validation):");
+            cargoTypeJAXBService.getHazardousCargoTypes("src/main/resources/cargo_types.xml")
                     .forEach(System.out::println);
 
             System.out.println("\n3. Original System Operations:");
@@ -47,6 +61,34 @@ public class Main {
             routeService.printAllRoutes();
             bookingService.printAllBookings();
             reportService.generateSystemReport();
+
+            // Demonstrate JSON-based services
+            System.out.println("\n4. JSON Data Operations:");
+
+            // Employee JSON Service demonstration
+            System.out.println("\n4.1. Employee Data from JSON:");
+            EmployeeJSONService employeeService = new EmployeeJSONService();
+            employeeService.printAllEmployees();
+
+            System.out.println("\n4.2. Employee Filtering - Train Operators:");
+            employeeService.getEmployeesByPosition("Train Operator")
+                    .forEach(System.out::println);
+
+            // Cargo Shipment JSON Service demonstration
+            System.out.println("\n4.3. Cargo Shipments from JSON:");
+            CargoShipmentJSONService shipmentService = new CargoShipmentJSONService();
+            shipmentService.printAllShipments();
+
+            System.out.println("\n4.4. Hazardous Cargo Shipments:");
+            shipmentService.getHazardousShipments()
+                    .forEach(System.out::println);
+
+            System.out.println("\n4.5. Total Cargo Weight: " + 
+                    shipmentService.getTotalShipmentWeight() + " kg");
+
+            // Show detailed information for a specific shipment
+            System.out.println("\n4.6. Detailed Cargo Shipment Information:");
+            shipmentService.printShipmentDetails(1);
 
         } catch (Exception e) {
             System.err.println("Error occurred: " + e.getMessage());
@@ -56,80 +98,3 @@ public class Main {
         System.out.println("\nApplication completed successfully!");
     }
 }
-
-
-//public class Main {
-//    public static void main(String[] args) {
-//        System.out.println("Railway System Management Application");
-//        System.out.println("=====================================");
-//
-//        try {
-//            // Initialize services
-//            StationService stationService = new StationService();
-//            TrainService trainService = new TrainService();
-//            RouteService routeService = new RouteService();
-//            BookingService bookingService = new BookingService();
-//            ReportService reportService = new ReportService();
-//
-//            // Demonstrate station operations
-//            System.out.println("\n1. Station Operations:");
-//            stationService.printAllStations();
-//
-//            // Demonstrate train operations
-//            System.out.println("\n2. Train Operations:");
-//            trainService.printAllTrains();
-//
-//            // Demonstrate route operations
-//            System.out.println("\n3. Route Operations:");
-//            routeService.printAllRoutes();
-//
-//            // Demonstrate long distance routes
-//            System.out.println("\n4. Long Distance Routes (over 1000 km):");
-//            routeService.getLongDistanceRoutes(1000).forEach(System.out::println);
-//
-//            // Demonstrate booking operations
-//            System.out.println("\n5. Booking Operations:");
-//            bookingService.printAllBookings();
-//
-//            // Demonstrate report generation
-//            System.out.println("\n6. System Report:");
-//            //reportService.generateSystemReport();
-//
-//            // Demonstrate revenue report
-//            System.out.println("\n7. Revenue Report:");
-//            reportService.generateRevenueReport();
-//
-//            // Demonstrate delayed schedules
-//            System.out.println("\n8. Delayed Schedules:");
-//            reportService.printDelayedSchedules();
-//
-//            // Test adding new data
-//            System.out.println("\n9. Testing CRUD operations:");
-//            testCrudOperations(stationService, bookingService);
-//
-//        } catch (Exception e) {
-//            System.err.println("Error occurred: " + e.getMessage());
-//            e.printStackTrace();
-//        }
-//
-//        System.out.println("\nApplication completed successfully!");
-//    }
-
-//    private static void testCrudOperations(StationService stationService, BookingService bookingService) {
-//        try {
-//            // Test adding a new station
-//            boolean stationAdded = stationService.addStation("Test Station", "Test City", 1000, "2023-01-01");
-//            System.out.println("Station added: " + stationAdded);
-//
-//            // Test adding a new passenger
-//            boolean passengerAdded = bookingService.registerPassenger(
-//                    "Test", "User", "test1.user@email.com", "555-TEST",
-//                    Date.valueOf("1995-01-01")
-//            );
-//            System.out.println("Passenger added: " + passengerAdded);
-//
-//        } catch (Exception e) {
-//            System.err.println("CRUD test failed: " + e.getMessage());
-//        }
-//    }
-//}
